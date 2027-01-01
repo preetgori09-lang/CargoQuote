@@ -1,0 +1,39 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Electron packager
+        run: npm install --no-save electron electron-builder
+
+      - name: Build desktop web bundle
+        run: npx vite build --config vite.electron.config.ts
+
+      - name: Package Windows Portable & Setup EXE
+        run: npx electron-builder --win --x64 --publish never
+
+      - name: Upload Windows EXE artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CargoQuote-Windows-EXE
+          path: |
+            release/*.exe
+          if-no-files-found: error

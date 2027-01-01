@@ -1,0 +1,6 @@
+{
+  "name": "CargoQuote",
+  "description": "Convert FOB, CFR, CIF, and EXW export prices under Incoterms 2020 with 110% marine insurance, multi-currency conversion, and instant PDF quotes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
